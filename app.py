@@ -11,8 +11,8 @@ from views.hasil_akhir import render_hasil_akhir
 from views.sensitivitas import render_sensitivitas
 
 st.set_page_config(
-    page_title="SPK Pemilihan Supplier (SMART)",
-    page_icon="📊",
+    page_title="SPK Prioritas ICONNET Sumatera (SMART)",
+    page_icon="🌐",
     layout="wide",
 )
 
@@ -39,7 +39,7 @@ def main() -> None:
         [
             "1. Beranda & Panduan",
             "2. Data Kriteria & Bobot",
-            "3. Data Supplier & Penilaian",
+            "3. Data Provinsi & Penilaian",
             "4. Perhitungan SMART",
             "5. Hasil Akhir & Visualisasi",
             "6. Analisis Sensitivitas",
@@ -50,7 +50,7 @@ def main() -> None:
         render_beranda()
     elif menu == "2. Data Kriteria & Bobot":
         render_kriteria()
-    elif menu == "3. Data Supplier & Penilaian":
+    elif menu == "3. Data Provinsi & Penilaian":
         render_supplier_penilaian()
     elif menu == "4. Perhitungan SMART":
         render_perhitungan_smart()

@@ -1,30 +1,37 @@
-# SPK Pemilihan Supplier (Metode Gabungan AHP - SAW)
+# SPK Prioritas Pengembangan Jaringan ICONNET PT PLN di Sumatera (Metode SMART)
 
-Aplikasi web Sistem Pendukung Keputusan (SPK) untuk pemilihan supplier bahan baku menggunakan metode gabungan **Analytical Hierarchy Process (AHP)** dan **Simple Additive Weighting (SAW)** berbasis Python & Streamlit.
+Aplikasi web Sistem Pendukung Keputusan (SPK) untuk menentukan prioritas provinsi di Pulau Sumatera yang paling layak dikembangkan jaringan **ICONNET** oleh **PT PLN** menggunakan metode **SMART (Simple Multi-Attribute Rating Technique)** berbasis Python & Streamlit.
+
+## Studi Kasus
+
+- **Tujuan:** Menentukan peringkat prioritas provinsi di Sumatera untuk ekspansi jaringan ICONNET.
+- **Kriteria Contoh:**
+  - `C1` Potensi Pelanggan / Kepadatan (Benefit, Jiwa/km², Bobot 30)
+  - `C2` Pelanggan Listrik PLN (Benefit, Ribu Pelanggan, Bobot 25)
+  - `C3` Kesiapan Infrastruktur Fiber (Benefit, %, Bobot 20)
+  - `C4` Estimasi Biaya Investasi / CAPEX (Cost, Miliar Rp, Bobot 15)
+  - `C5` Tingkat Kompetisi ISP (Cost, Skala 1–10, Bobot 10)
+- **Alternatif Contoh:** 6 Provinsi di Sumatera (`A1` Sumatera Utara, `A2` Sumatera Selatan, `A3` Riau, `A4` Lampung, `A5` Sumatera Barat, `A6` Jambi).
 
 ## Struktur Folder Proyek
 
 ```text
 AHP-SAW/
 ├── app.py                      # Entry point & navigasi sidebar Streamlit
-├── ahp.py                      # Fungsi murni perhitungan AHP (bobot, λmax, CI, CR)
-├── saw.py                      # Fungsi murni perhitungan SAW (normalisasi, V_i, ranking)
-├── utils.py                    # Data contoh, skala Saaty, validasi, impor/ekspor
+├── smart.py                    # Fungsi murni perhitungan SMART (normalisasi bobot, utilitas, ranking)
+├── utils.py                    # Data contoh, validasi, template impor, & ekspor Excel/CSV
 ├── requirements.txt            # Daftar dependensi Python
 ├── README.md                   # Dokumentasi proyek
 ├── views/                      # Modul halaman UI Streamlit
 │   ├── beranda.py              # Beranda, panduan, muat data contoh & reset
-│   ├── kriteria.py             # CRUD Data Kriteria
-│   ├── supplier_penilaian.py   # CRUD Supplier, editor penilaian, & impor Excel/CSV
-│   ├── perbandingan_ahp.py     # Input matriks perbandingan berpasangan (segitiga atas)
-│   ├── perhitungan_ahp.py      # Langkah-langkah perhitungan AHP & uji konsistensi
-│   ├── perhitungan_saw.py      # Langkah-langkah perhitungan SAW
+│   ├── kriteria.py             # CRUD Data Kriteria & Bobot
+│   ├── supplier_penilaian.py   # CRUD Provinsi, editor penilaian, & impor Excel/CSV
+│   ├── perhitungan_smart.py    # Langkah-langkah perhitungan SMART
 │   ├── hasil_akhir.py          # Ranking akhir, grafik batang, radar chart, ekspor
 │   └── sensitivitas.py         # Analisis sensitivitas bobot kriteria
 └── tests/
     ├── conftest.py             # Konfigurasi sys.path untuk pytest
-    ├── test_ahp.py             # Unit test modul ahp.py
-    └── test_saw.py             # Unit test modul saw.py
+    └── test_smart.py           # Unit test modul smart.py
 ```
 
 ## Cara Instalasi
@@ -39,10 +46,10 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Aplikasi akan terbuka otomatis di browser (biasanya di `http://localhost:8501`).
+Aplikasi akan terbuka otomatis di browser pada `http://localhost:8501`.
 
 ## Cara Menjalankan Unit Test
 
 ```bash
-pytest -v
+pytest tests/test_smart.py -v
 ```

@@ -7,12 +7,12 @@ from utils import baca_file_impor, buat_template_impor, validasi_penilaian
 
 def render_supplier_penilaian() -> None:
     """Menampilkan halaman CRUD Supplier, editor penilaian, dan impor Excel/CSV."""
-    st.title("🏭 Data Supplier & Penilaian")
+    st.title("🗺️ Data Provinsi & Penilaian")
 
-    tab1, tab2 = st.tabs(["1️⃣ Data Supplier", "2️⃣ Matriks Penilaian & Impor"])
+    tab1, tab2 = st.tabs(["1️⃣ Data Provinsi", "2️⃣ Matriks Penilaian & Impor"])
 
     with tab1:
-        st.subheader("Daftar Supplier")
+        st.subheader("Daftar Provinsi")
         df_sup_lama = st.session_state.df_supplier.copy()
         edited_sup = st.data_editor(
             df_sup_lama,
@@ -20,14 +20,14 @@ def render_supplier_penilaian() -> None:
             use_container_width=True,
             column_config={
                 "kode": st.column_config.TextColumn("Kode", max_chars=10, required=True),
-                "nama": st.column_config.TextColumn("Nama Supplier", max_chars=150, required=True),
-                "kontak": st.column_config.TextColumn("Kontak", max_chars=50),
+                "nama": st.column_config.TextColumn("Nama Provinsi", max_chars=150, required=True),
+                "kontak": st.column_config.TextColumn("Region PLN", max_chars=50),
                 "keterangan": st.column_config.TextColumn("Keterangan", max_chars=200),
             },
             key="editor_supplier",
         )
 
-        if st.button("💾 Simpan Data Supplier", type="primary"):
+        if st.button("💾 Simpan Data Provinsi", type="primary"):
             edited_sup = edited_sup.dropna(how="all").reset_index(drop=True)
             if edited_sup["kode"].astype(str).str.strip().eq("").any():
                 st.error("Kode supplier tidak boleh kosong.")
@@ -53,7 +53,7 @@ def render_supplier_penilaian() -> None:
                         if k in df_pen_lama.columns:
                             df_pen_baru.loc[s, k] = df_pen_lama.loc[s, k]
             st.session_state.df_penilaian = df_pen_baru
-            st.success("Data supplier berhasil disimpan!")
+            st.success("Data provinsi berhasil disimpan!")
 
     with tab2:
         df_kriteria = st.session_state.df_kriteria
@@ -85,7 +85,7 @@ def render_supplier_penilaian() -> None:
                     st.error(f"Gagal impor: {e}")
 
         st.divider()
-        st.subheader("Editor Matriks Penilaian Supplier")
+        st.subheader("Editor Matriks Penilaian Provinsi")
         st.caption("Kriteria bertipe **Cost** wajib bernilai **> 0**. Tidak boleh ada nilai kosong atau negatif.")
 
         edited_pen = st.data_editor(

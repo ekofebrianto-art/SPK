@@ -6,35 +6,35 @@ import pandas as pd
 
 
 def get_data_contoh() -> dict[str, Any]:
-    """Mengembalikan data contoh studi kasus pemilihan supplier bahan baku (metode SMART)."""
+    """Mengembalikan data contoh studi kasus prioritas pengembangan jaringan ICONNET PT PLN di Sumatera."""
     df_kriteria = pd.DataFrame(
         [
-            {"kode": "C1", "nama": "Harga", "tipe": "Cost", "satuan": "Rp/unit", "bobot": 25.0},
-            {"kode": "C2", "nama": "Kualitas", "tipe": "Benefit", "satuan": "Skala 1-100", "bobot": 30.0},
-            {"kode": "C3", "nama": "Ketepatan Pengiriman", "tipe": "Benefit", "satuan": "%", "bobot": 20.0},
-            {"kode": "C4", "nama": "Layanan / Purna Jual", "tipe": "Benefit", "satuan": "Skala 1-5", "bobot": 15.0},
-            {"kode": "C5", "nama": "Lama Kerja Sama", "tipe": "Benefit", "satuan": "Tahun", "bobot": 10.0},
+            {"kode": "C1", "nama": "Potensi Pelanggan (Kepadatan)", "tipe": "Benefit", "satuan": "Jiwa/km²", "bobot": 30.0},
+            {"kode": "C2", "nama": "Pelanggan Listrik PLN", "tipe": "Benefit", "satuan": "Ribu Pelanggan", "bobot": 25.0},
+            {"kode": "C3", "nama": "Kesiapan Infrastruktur Fiber", "tipe": "Benefit", "satuan": "%", "bobot": 20.0},
+            {"kode": "C4", "nama": "Estimasi Biaya Investasi (CAPEX)", "tipe": "Cost", "satuan": "Miliar Rp", "bobot": 15.0},
+            {"kode": "C5", "nama": "Tingkat Kompetisi ISP", "tipe": "Cost", "satuan": "Skala 1-10", "bobot": 10.0},
         ]
     )
 
     df_supplier = pd.DataFrame(
         [
-            {"kode": "A1", "nama": "PT Sumber Makmur", "kontak": "081234567801", "keterangan": "Supplier utama"},
-            {"kode": "A2", "nama": "CV Jaya Abadi", "kontak": "081234567802", "keterangan": "Supplier lokal"},
-            {"kode": "A3", "nama": "PT Mitra Sejahtera", "kontak": "081234567803", "keterangan": "Bersertifikat ISO"},
-            {"kode": "A4", "nama": "UD Karya Mandiri", "kontak": "081234567804", "keterangan": "Supplier alternatif"},
-            {"kode": "A5", "nama": "PT Nusantara Logam", "kontak": "081234567805", "keterangan": "Supplier regional"},
-            {"kode": "A6", "nama": "CV Bintang Timur", "kontak": "081234567806", "keterangan": "Supplier baru"},
+            {"kode": "A1", "nama": "Sumatera Utara", "kontak": "Region Sumbagut", "keterangan": "Pusat ekonomi & populasi terbesar"},
+            {"kode": "A2", "nama": "Sumatera Selatan", "kontak": "Region Sumbagsel", "keterangan": "Konektivitas industri & perkotaan"},
+            {"kode": "A3", "nama": "Riau", "kontak": "Region Sumbagteng", "keterangan": "Pertumbuhan kawasan bisnis & migas"},
+            {"kode": "A4", "nama": "Lampung", "kontak": "Region Sumbagsel", "keterangan": "Gerbang Sumatera dengan kepadatan tinggi"},
+            {"kode": "A5", "nama": "Sumatera Barat", "kontak": "Region Sumbagteng", "keterangan": "Potensi pendidikan & UMKM"},
+            {"kode": "A6", "nama": "Jambi", "kontak": "Region Sumbagsel", "keterangan": "Ekspansi jaringan bertahap"},
         ]
     )
 
     df_penilaian = pd.DataFrame(
         {
-            "C1": [150000.0, 135000.0, 160000.0, 130000.0, 145000.0, 140000.0],
-            "C2": [88.0, 80.0, 95.0, 75.0, 85.0, 82.0],
-            "C3": [92.0, 85.0, 95.0, 80.0, 88.0, 84.0],
-            "C4": [4.2, 3.8, 4.8, 3.5, 4.0, 3.9],
-            "C5": [7.0, 5.0, 10.0, 4.0, 6.0, 3.0],
+            "C1": [205.0, 95.0, 75.0, 260.0, 135.0, 72.0],
+            "C2": [3800.0, 2200.0, 1950.0, 2400.0, 1500.0, 1050.0],
+            "C3": [85.0, 75.0, 78.0, 80.0, 70.0, 62.0],
+            "C4": [45.0, 38.0, 36.0, 32.0, 30.0, 28.0],
+            "C5": [8.0, 6.0, 7.0, 6.5, 5.0, 4.0],
         },
         index=["A1", "A2", "A3", "A4", "A5", "A6"],
     )

@@ -7,8 +7,8 @@ from utils import get_data_contoh
 
 def render_beranda() -> None:
     """Menampilkan halaman beranda, penjelasan metode SMART, rumus, dan tombol data contoh."""
-    st.title("📊 Sistem Pendukung Keputusan Pemilihan Supplier")
-    st.subheader("Metode SMART (Simple Multi-Attribute Rating Technique)")
+    st.title("🌐 SPK Prioritas Pengembangan Jaringan ICONNET PT PLN")
+    st.subheader("Studi Kasus: Provinsi di Pulau Sumatera (Metode SMART)")
 
     col1, col2 = st.columns(2)
     with col1:
