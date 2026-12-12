@@ -85,12 +85,12 @@ def render_sensitivitas() -> None:
         hide_index=True,
     )
 
-    st.subheader("Dampak Perubahan pada Ranking Supplier")
+    st.subheader("Dampak Perubahan pada Ranking Provinsi")
     map_awal = {r["supplier"]: r for r in smart_awal["ranking"]}
     df_cmp = pd.DataFrame(
         [
             {
-                "Supplier": r["supplier"],
+                "Provinsi": r["supplier"],
                 "Skor Awal": map_awal[r["supplier"]]["nilai_akhir"],
                 "Peringkat Awal": map_awal[r["supplier"]]["peringkat"],
                 "Skor Simulasi": r["nilai_akhir"],
@@ -108,7 +108,7 @@ def render_sensitivitas() -> None:
 
     fig = px.bar(
         df_cmp,
-        x="Supplier",
+        x="Provinsi",
         y=["Skor Awal", "Skor Simulasi"],
         barmode="group",
         title="Perbandingan Nilai Akhir Awal vs Simulasi",

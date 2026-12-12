@@ -51,7 +51,7 @@ def render_hasil_akhir() -> None:
     kriteria_dominan = f"{kodes_kriteria[idx_kriteria_dominan]} ({nama_kriteria[idx_kriteria_dominan]})"
 
     st.success(
-        f"🥇 **Supplier Terbaik:** **{terbaik['supplier']}** dengan nilai akhir "
+        f"🥇 **Provinsi Prioritas Terbaik:** **{terbaik['supplier']}** dengan nilai akhir "
         f"**{terbaik['nilai_akhir']:.4f}**. Kontribusi terbesar berasal dari kriteria "
         f"**{kriteria_dominan}** ({terbaik['kontribusi'][idx_kriteria_dominan]:.4f})."
     )
@@ -60,7 +60,7 @@ def render_hasil_akhir() -> None:
         [
             {
                 "Peringkat": item["peringkat"],
-                "Supplier": item["supplier"],
+                "Provinsi": item["supplier"],
                 "Nilai Akhir (V)": item["nilai_akhir"],
             }
             for item in ranking
@@ -77,11 +77,11 @@ def render_hasil_akhir() -> None:
         )
 
     with col_bar:
-        st.subheader("Grafik Batang Ranking Supplier")
+        st.subheader("Grafik Batang Ranking Provinsi")
         fig_bar = px.bar(
             df_rank,
             x="Nilai Akhir (V)",
-            y="Supplier",
+            y="Provinsi",
             orientation="h",
             text=df_rank["Nilai Akhir (V)"].map(lambda v: f"{v:.4f}"),
             color="Nilai Akhir (V)",
@@ -95,7 +95,7 @@ def render_hasil_akhir() -> None:
 
     st.subheader("🕸️ Radar Chart Kontribusi Kriteria")
     pilihan_sup = st.multiselect(
-        "Pilih 1 sampai 3 supplier untuk dibandingkan:",
+        "Pilih 1 sampai 3 provinsi untuk dibandingkan:",
         options=nama_supplier,
         default=[item["supplier"] for item in ranking[: min(3, len(ranking))]],
         max_selections=3,

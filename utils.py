@@ -9,34 +9,38 @@ def get_data_contoh() -> dict[str, Any]:
     """Mengembalikan data contoh studi kasus prioritas pengembangan jaringan ICONNET PT PLN di Sumatera."""
     df_kriteria = pd.DataFrame(
         [
-            {"kode": "C1", "nama": "Potensi Pelanggan (Kepadatan)", "tipe": "Benefit", "satuan": "Jiwa/km²", "bobot": 30.0},
-            {"kode": "C2", "nama": "Pelanggan Listrik PLN", "tipe": "Benefit", "satuan": "Ribu Pelanggan", "bobot": 25.0},
-            {"kode": "C3", "nama": "Kesiapan Infrastruktur Fiber", "tipe": "Benefit", "satuan": "%", "bobot": 20.0},
-            {"kode": "C4", "nama": "Estimasi Biaya Investasi (CAPEX)", "tipe": "Cost", "satuan": "Miliar Rp", "bobot": 15.0},
-            {"kode": "C5", "nama": "Tingkat Kompetisi ISP", "tipe": "Cost", "satuan": "Skala 1-10", "bobot": 10.0},
+            {"kode": "C01", "nama": "Jumlah Penduduk", "tipe": "Benefit", "satuan": "ribu jiwa", "bobot": 25.0},
+            {"kode": "C02", "nama": "Kepadatan Penduduk", "tipe": "Benefit", "satuan": "jiwa/km²", "bobot": 25.0},
+            {"kode": "C03", "nama": "Akses Internet", "tipe": "Benefit", "satuan": "%", "bobot": 20.0},
+            {"kode": "C04", "nama": "Kepemilikan Komputer", "tipe": "Benefit", "satuan": "%", "bobot": 15.0},
+            {"kode": "C05", "nama": "Pertumbuhan Penduduk", "tipe": "Benefit", "satuan": "%/tahun", "bobot": 15.0},
         ]
     )
 
     df_supplier = pd.DataFrame(
         [
-            {"kode": "A1", "nama": "Sumatera Utara", "kontak": "Region Sumbagut", "keterangan": "Pusat ekonomi & populasi terbesar"},
-            {"kode": "A2", "nama": "Sumatera Selatan", "kontak": "Region Sumbagsel", "keterangan": "Konektivitas industri & perkotaan"},
-            {"kode": "A3", "nama": "Riau", "kontak": "Region Sumbagteng", "keterangan": "Pertumbuhan kawasan bisnis & migas"},
-            {"kode": "A4", "nama": "Lampung", "kontak": "Region Sumbagsel", "keterangan": "Gerbang Sumatera dengan kepadatan tinggi"},
-            {"kode": "A5", "nama": "Sumatera Barat", "kontak": "Region Sumbagteng", "keterangan": "Potensi pendidikan & UMKM"},
-            {"kode": "A6", "nama": "Jambi", "kontak": "Region Sumbagsel", "keterangan": "Ekspansi jaringan bertahap"},
+            {"kode": "A01", "nama": "Aceh", "kontak": "Region Sumbagut", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A02", "nama": "Sumatera Utara", "kontak": "Region Sumbagut", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A03", "nama": "Sumatera Barat", "kontak": "Region Sumbagteng", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A04", "nama": "Riau", "kontak": "Region Sumbagteng", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A05", "nama": "Jambi", "kontak": "Region Sumbagsel", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A06", "nama": "Sumatera Selatan", "kontak": "Region Sumbagsel", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A07", "nama": "Bengkulu", "kontak": "Region Sumbagsel", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A08", "nama": "Lampung", "kontak": "Region Sumbagsel", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A09", "nama": "Kep. Bangka Belitung", "kontak": "Region Sumbagsel", "keterangan": "Provinsi di Sumatera"},
+            {"kode": "A10", "nama": "Kepulauan Riau", "kontak": "Region Sumbagteng", "keterangan": "Provinsi di Sumatera"},
         ]
     )
 
     df_penilaian = pd.DataFrame(
         {
-            "C1": [205.0, 95.0, 75.0, 260.0, 135.0, 72.0],
-            "C2": [3800.0, 2200.0, 1950.0, 2400.0, 1500.0, 1050.0],
-            "C3": [85.0, 75.0, 78.0, 80.0, 70.0, 62.0],
-            "C4": [45.0, 38.0, 36.0, 32.0, 30.0, 28.0],
-            "C5": [8.0, 6.0, 7.0, 6.5, 5.0, 4.0],
+            "C01": [5554.8, 15588.5, 5836.2, 6728.1, 3724.3, 8837.3, 2112.2, 9419.6, 1531.5, 2183.3],
+            "C02": [98.0, 215.0, 139.0, 75.0, 76.0, 102.0, 105.0, 281.0, 92.0, 264.0],
+            "C03": [88.95, 92.30, 91.89, 94.16, 90.59, 90.94, 90.62, 91.57, 92.14, 97.57],
+            "C04": [15.49, 15.35, 20.48, 17.98, 17.60, 14.93, 19.79, 10.89, 19.29, 30.36],
+            "C05": [1.39, 1.40, 1.43, 1.37, 1.30, 1.15, 1.32, 1.20, 1.36, 1.50],
         },
-        index=["A1", "A2", "A3", "A4", "A5", "A6"],
+        index=["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"],
     )
     df_penilaian.index.name = "kode_supplier"
 
@@ -130,21 +134,38 @@ def baca_file_impor(
     else:
         raise ValueError("Format file harus berupa .csv atau .xlsx.")
 
-    if "kode_supplier" not in df.columns:
-        raise ValueError("File harus memiliki kolom 'kode_supplier'.")
+    # Dukung kolom 'kode_supplier' maupun 'Kode'
+    if "kode_supplier" in df.columns:
+        kolom_kode = "kode_supplier"
+    elif "Kode" in df.columns:
+        kolom_kode = "Kode"
+    else:
+        raise ValueError("File harus memiliki kolom 'kode_supplier' atau 'Kode'.")
 
-    df = df.set_index("kode_supplier")
+    df[kolom_kode] = df[kolom_kode].astype(str).str.strip()
+    df = df.set_index(kolom_kode)
+
+    # Petakan kolom kriteria (cocok persis atau diawali kode kriteria seperti 'C01_...')
     kolom_wajib = df_kriteria["kode"].tolist()
-    kolom_kurang = [k for k in kolom_wajib if k not in df.columns]
-    if kolom_kurang:
-        raise ValueError(f"Kolom kriteria berikut tidak ditemukan: {', '.join(kolom_kurang)}")
+    mapping_kolom: dict[str, str] = {}
+    for k in kolom_wajib:
+        if k in df.columns:
+            mapping_kolom[k] = k
+        else:
+            kandidat = [c for c in df.columns if str(c).strip().startswith(f"{k}_") or str(c).strip().startswith(f"{k} ")]
+            if kandidat:
+                mapping_kolom[k] = kandidat[0]
+            else:
+                raise ValueError(f"Kolom kriteria '{k}' tidak ditemukan pada file.")
 
     supplier_wajib = df_supplier["kode"].tolist()
     supplier_kurang = [s for s in supplier_wajib if s not in df.index]
     if supplier_kurang:
-        raise ValueError(f"Kode supplier berikut tidak ditemukan: {', '.join(supplier_kurang)}")
+        raise ValueError(f"Kode provinsi berikut tidak ditemukan: {', '.join(supplier_kurang)}")
 
-    df_hasil = df.loc[supplier_wajib, kolom_wajib].apply(pd.to_numeric, errors="coerce")
+    df_hasil = df.loc[supplier_wajib, [mapping_kolom[k] for k in kolom_wajib]].copy()
+    df_hasil.columns = kolom_wajib
+    df_hasil = df_hasil.apply(pd.to_numeric, errors="coerce")
     errors = validasi_penilaian(df_hasil, df_kriteria)
     if errors:
         raise ValueError(" ".join(errors))

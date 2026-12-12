@@ -98,7 +98,7 @@ def render_perhitungan_smart() -> None:
         [
             {
                 "Peringkat": item["peringkat"],
-                "Supplier": item["supplier"],
+                "Provinsi": item["supplier"],
                 "Nilai Akhir (V)": item["nilai_akhir"],
             }
             for item in hasil["ranking"]
