@@ -17,7 +17,7 @@ def render_beranda() -> None:
             st.session_state.df_kriteria = contoh["kriteria"].copy()
             st.session_state.df_supplier = contoh["supplier"].copy()
             st.session_state.df_penilaian = contoh["penilaian"].copy()
-            st.success("Data contoh (5 kriteria beserta bobot, 6 supplier) berhasil dimuat!")
+            st.success("Data contoh (5 kriteria beserta bobot, 10 provinsi di Sumatera) berhasil dimuat!")
 
     with col2:
         if st.button("🗑️ Reset Semua Data", use_container_width=True):
@@ -50,7 +50,7 @@ def render_beranda() -> None:
 
         ### 📝 Langkah Penggunaan
         1. Kelola **Data Kriteria & Bobot** (minimal 3, maksimal 10 kriteria).
-        2. Kelola **Data Supplier & Penilaian** (input manual atau impor Excel/CSV).
+        2. Kelola **Data Provinsi & Penilaian** (input manual atau impor Excel/CSV).
         3. Lihat langkah perhitungan pada halaman **Perhitungan SMART**.
         4. Lihat **Hasil Akhir & Visualisasi** (grafik batang, radar chart, ekspor Excel/CSV).
         5. Gunakan **Analisis Sensitivitas** untuk menguji perubahan bobot kriteria.

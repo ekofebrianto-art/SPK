@@ -42,7 +42,7 @@ def get_data_contoh() -> dict[str, Any]:
         },
         index=["A01", "A02", "A03", "A04", "A05", "A06", "A07", "A08", "A09", "A10"],
     )
-    df_penilaian.index.name = "kode_supplier"
+    df_penilaian.index.name = "kode_provinsi"
 
     return {
         "kriteria": df_kriteria,
@@ -112,7 +112,7 @@ def buat_template_impor(df_kriteria: pd.DataFrame, df_supplier: pd.DataFrame) ->
         index=df_supplier["kode"].tolist(),
         columns=kolom_kriteria,
     )
-    df_template.index.name = "kode_supplier"
+    df_template.index.name = "kode_provinsi"
 
     buffer = io.BytesIO()
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
@@ -134,13 +134,15 @@ def baca_file_impor(
     else:
         raise ValueError("Format file harus berupa .csv atau .xlsx.")
 
-    # Dukung kolom 'kode_supplier' maupun 'Kode'
-    if "kode_supplier" in df.columns:
+    # Dukung kolom 'kode_provinsi', 'kode_supplier', maupun 'Kode'
+    if "kode_provinsi" in df.columns:
+        kolom_kode = "kode_provinsi"
+    elif "kode_supplier" in df.columns:
         kolom_kode = "kode_supplier"
     elif "Kode" in df.columns:
         kolom_kode = "Kode"
     else:
-        raise ValueError("File harus memiliki kolom 'kode_supplier' atau 'Kode'.")
+        raise ValueError("File harus memiliki kolom 'kode_provinsi' atau 'Kode'.")
 
     df[kolom_kode] = df[kolom_kode].astype(str).str.strip()
     df = df.set_index(kolom_kode)

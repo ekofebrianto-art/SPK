@@ -21,7 +21,7 @@ def render_sensitivitas() -> None:
     df_penilaian = st.session_state.df_penilaian
 
     if df_kriteria.empty or df_supplier.empty or df_penilaian.empty:
-        st.warning("Data Kriteria, Supplier, atau Penilaian masih kosong.")
+        st.warning("Data Kriteria, Provinsi, atau Penilaian masih kosong.")
         return
 
     errors_pen = validasi_penilaian(df_penilaian, df_kriteria)

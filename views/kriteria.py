@@ -49,7 +49,7 @@ def render_kriteria() -> None:
         if not st.session_state.df_supplier.empty:
             supplier_kodes = st.session_state.df_supplier["kode"].tolist()
             df_baru = pd.DataFrame(0.0, index=supplier_kodes, columns=kode_baru)
-            df_baru.index.name = "kode_supplier"
+            df_baru.index.name = "kode_provinsi"
             for k in kode_baru:
                 if k in df_penilaian.columns:
                     for s in supplier_kodes:

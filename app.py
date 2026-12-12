@@ -1,4 +1,4 @@
-"""Aplikasi Web SPK Pemilihan Supplier (Metode SMART)."""
+"""Aplikasi Web SPK Prioritas Pengembangan Jaringan ICONNET PT PLN (Metode SMART)."""
 
 import streamlit as st
 

@@ -18,7 +18,7 @@ def render_hasil_akhir() -> None:
     df_penilaian = st.session_state.df_penilaian
 
     if df_kriteria.empty or df_supplier.empty or df_penilaian.empty:
-        st.warning("Data Kriteria, Supplier, atau Penilaian masih kosong.")
+        st.warning("Data Kriteria, Provinsi, atau Penilaian masih kosong.")
         return
 
     errors_pen = validasi_penilaian(df_penilaian, df_kriteria)
@@ -155,7 +155,7 @@ def render_hasil_akhir() -> None:
         st.download_button(
             label="📄 Unduh Ranking CSV (.csv)",
             data=csv_bytes,
-            file_name="ranking_supplier_smart.csv",
+            file_name="ranking_provinsi_smart.csv",
             mime="text/csv",
             use_container_width=True,
         )
